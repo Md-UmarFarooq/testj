@@ -1279,5 +1279,17 @@ collapseBtn.addEventListener('click', function() {
 
 
 
+window.onerror = function(message, source, lineno, colno, error) {
+    showError(`Runtime Error: ${message} at line ${lineno}`);
+    return false;
+};
 
+// Also catch Worker errors specifically
+if (Array.isArray(jpgPngWorkers)) {
+    jpgPngWorkers.forEach((worker, i) => {
+        worker.onerror = (e) => {
+            showError(`Worker ${i} Crashed: ${e.message}`);
+        };
+    });
+}
 
