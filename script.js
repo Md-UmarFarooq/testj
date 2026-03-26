@@ -302,6 +302,7 @@ function createFileCard(file, index) {
     return card;
 }
 
+// Replace the old waitForThumbnails with this "Breathe" version
 function waitForThumbnails() {
     return new Promise((resolve) => {
         if (pendingThumbnails === 0) return resolve();
@@ -309,7 +310,9 @@ function waitForThumbnails() {
         const checkInterval = setInterval(() => {
             if (pendingThumbnails === 0) {
                 clearInterval(checkInterval);
-                resolve();
+                // 🛑 THIS IS THE MAGIC LINE: 
+                // Wait 300ms AFTER thumbnails are done so the mobile RAM can clear.
+                setTimeout(resolve, 300); 
             }
         }, 100); 
     });
